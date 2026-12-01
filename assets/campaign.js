@@ -33,3 +33,39 @@
     else track(link.dataset.event);
   });
 })();
+
+(() => {
+  const form = document.getElementById("credit-lead-form");
+  if (!form) return;
+
+  const mobile = form.elements.mobile;
+  const name = form.elements.name;
+  const status = form.querySelector(".lead-status");
+  form.addEventListener("input", (event) => {
+    event.target.setCustomValidity?.("");
+    status.textContent = "";
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const number = mobile.value
+      .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+      .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+      .replace(/[\s\-()]/g, "")
+      .replace(/^(?:\+98|0098)/, "0");
+    if (!name.value.trim()) {
+      name.setCustomValidity("نام و نام خانوادگی را وارد کنید.");
+      name.reportValidity();
+      return;
+    }
+    if (!/^09[0-9]{9}$/.test(number)) {
+      mobile.setCustomValidity("شماره موبایل را با قالب ۰۹ و ۱۱ رقم وارد کنید.");
+      mobile.reportValidity();
+      return;
+    }
+    form.reset();
+    status.textContent = "پیش‌نمایش فرم تکمیل شد. اطلاعاتی ارسال نشد.";
+  });
+
+  form.querySelector(".lead-fields").disabled = false;
+})();
