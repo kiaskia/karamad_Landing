@@ -200,6 +200,7 @@ address, .footer-contact { color: var(--muted); font-style: normal; font-size: .
   color: #fff9f5;
 }
 .lead-panel p { color: #efe0dc; }
+.lead-copy .lead-help { margin-block-start: 20px; }
 .lead-form {
   min-width: 0;
   padding: clamp(16px, 3vw, 26px);
